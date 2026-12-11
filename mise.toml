@@ -1,0 +1,21 @@
+# Tools for the whole repo. Config in subdirectories (e.g. site/mise.toml)
+# inherits these, so `mise install` here sets up everything.
+[tools]
+rust = "1.100.1"
+zola = "0.23.6"
+"aqua:tailwindlabs/tailwindcss" = "4.3.5"
+uv = "0.13.10"
+"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.152"
+
+[tasks.check]
+description = "Type-check every crate in the workspace"
+run = "cargo check --workspace --all-targets"
+
+[tasks.test]
+description = "Run tests for every crate in the workspace"
+run = "cargo test --workspace"
+
+[tasks.site]
+description = "Build the website into site/public/"
+dir = "site"
+run = "mise run build"

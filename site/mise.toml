@@ -1,7 +1,3 @@
-[tools]
-zola = "0.23.6"
-"aqua:tailwindlabs/tailwindcss" = "4.3.5"
-
 [tasks.css]
 description = "Compile Tailwind classes used in templates/ into static/main.css"
 run = "tailwindcss -i styles/main.css -o static/main.css --minify"
@@ -18,9 +14,13 @@ zola build
 } > styles/highlight.css
 """
 
+[tasks.og]
+description = "Generate Open Graph images for every page into static/og/"
+run = "uv run --quiet scripts/og.py"
+
 [tasks.build]
 description = "Build the site into public/"
-depends = ["css"]
+depends = ["css", "og"]
 run = "zola build"
 
 [tasks.serve]

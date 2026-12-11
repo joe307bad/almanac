@@ -1,0 +1,10 @@
+{#- "DEV LOG #N • DEC 1ST" line. Expects `entry` (a dev log page) and `entry_number`; optional `entry_author`. -#}
+{% set day = entry.date | date(format="%-d") | int %}
+{% if day % 100 >= 11 and day % 100 <= 13 %}{% set suffix = "th" %}{% elif day % 10 == 1 %}{% set suffix = "st" %}{% elif day % 10 == 2 %}{% set suffix = "nd" %}{% elif day % 10 == 3 %}{% set suffix = "rd" %}{% else %}{% set suffix = "th" %}{% endif %}
+<span>Dev Log #{{ entry_number }}</span>
+<span class="mx-1.5" aria-hidden="true">&bull;</span>
+<time datetime="{{ entry.date }}">{{ entry.date | date(format="%b") }} {{ day }}{{ suffix }}</time>
+{%- if entry_author %}
+<span class="mx-1.5" aria-hidden="true">&bull;</span>
+<span>By {{ entry_author }}</span>
+{%- endif %}

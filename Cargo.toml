@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/joe307bad/almanac"
+
+[workspace.dependencies]
+# Internal crates and shared external versions; crates opt in with
+# `almanac-math.workspace = true`.
+almanac-math = { path = "crates/almanac-math" }
+almanac-rng = { path = "crates/almanac-rng" }
+almanac-geom = { path = "crates/almanac-geom" }
+almanac-gen = { path = "crates/almanac-gen" }
+almanac-graph = { path = "crates/almanac-graph" }
+almanac-traffic = { path = "crates/almanac-traffic" }
+almanac-life = { path = "crates/almanac-life" }
+almanac-county = { path = "crates/almanac-county" }
+almanac-lod = { path = "crates/almanac-lod" }
+almanac-wire = { path = "crates/almanac-wire" }
+almanac-host = { path = "crates/almanac-host" }
+almanac-ffi = { path = "crates/almanac-ffi" }
+almanac-monitor = { path = "crates/almanac-monitor" }
+
+[workspace.lints.rust]
+# deny, not forbid: almanac-ffi needs #[allow(unsafe_code)] on specific blocks,
+# each with a // SAFETY: comment.
+unsafe_code = "deny"
