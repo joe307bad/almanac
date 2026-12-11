@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+{% set devlog = get_section(path="devlog/_index.md") %}
+
+{% include "partials/header.html" %}
+
+<section aria-label="{{ devlog.title }}">
+  <ul>
+    {% for p in devlog.pages %}
+    <li>
+      {% if not loop.first %}<hr class="zigzag my-16 sm:my-20" aria-hidden="true">{% endif %}
+      <a href="{{ p.permalink | safe }}"
+         class="group flex flex-col-reverse gap-4 sm:flex-row sm:items-stretch sm:gap-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-800 dark:focus-visible:outline-stone-200">
+        <div class="flex-1">
+          <p class="text-sm text-stone-500 dark:text-stone-400">
+            Dev Log Entry #{{ devlog.pages | length - loop.index0 }} · <time datetime="{{ p.date }}">{{ p.date | date(format="%B %-d, %Y") }}</time>
+          </p>
+          <h3 class="mt-1 text-xl font-semibold group-hover:underline">{{ p.title }}</h3>
+          <p class="mt-1 text-stone-600 dark:text-stone-300">{{ p.description }}</p>
+          <p class="mt-3 line-clamp-3 leading-relaxed text-stone-500 dark:text-stone-400">{{ p.summary | striptags | truncate(length=280) }}</p>
+          <span class="mt-3 inline-block text-sm italic text-stone-700 dark:text-stone-300 group-hover:underline">Read more &rarr;</span>
+        </div>
+        <div class="relative aspect-video w-full shrink-0 sm:aspect-auto sm:w-56">
+          <img src="{{ p.extra.gif }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover [image-rendering:pixelated]">
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

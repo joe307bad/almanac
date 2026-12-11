@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block topbar_left %}
+<a href="/" class="text-sm uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100">&larr; {{ config.title }}</a>
+{% endblock %}
+{% block content %}
+<article>
+  <img src="{{ page.extra.gif }}" alt="Demo: {{ page.title }}" class="aspect-video w-full object-cover [image-rendering:pixelated]">
+  <h1 class="mt-6 text-3xl font-bold sm:mt-8 sm:text-4xl">{{ page.title }}</h1>
+  <p class="mt-2 text-stone-500 dark:text-stone-400">
+    By {{ page.extra.author }} · <time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time>
+  </p>
+  <div class="post-body mt-6 space-y-4 text-base leading-relaxed sm:mt-8 sm:text-lg">{{ page.content | safe }}</div>
+</article>
+{% endblock %}

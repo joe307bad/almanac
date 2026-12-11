@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "./highlight.css";
+@source "../templates";
+
+/*
+ * Dark mode: follows the system setting unless the visitor picked a theme with
+ * the toggle, which sets <html data-theme="light|dark"> (see templates/base.html).
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Self-hosted fonts (SIL Open Font License, see static/fonts/OFL-*.txt). */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-wght-italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("/fonts/source-code-pro-wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, "Cascadia Code", "DejaVu Sans Mono", monospace;
+}
+
+/* Headings in the serif; everything else uses the sans set on <body>. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); }
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; }
+  }
+}
+
+/* Body text of a dev log post, rendered from Markdown. */
+.post-body {
+  & h2 { margin-top: 2.5rem; font-size: 1.5rem; font-weight: 600; }
+  & p code, & li code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.3em;
+    background: var(--color-stone-200);
+    @variant dark { background: var(--color-stone-800); }
+  }
+  & pre {
+    margin-block: 1.5rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  & pre code { font-family: inherit; }
+}
+
+/* Short grey horizontal zigzag, 10px tall, centred in the gap between dev log posts. */
+.zigzag {
+  width: 60px;
+  height: 10px;
+  margin-inline: auto;
+  border: 0;
+  background-color: #666;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='10'%3E%3Cpolyline points='0,9.5 4,0.5 8,9.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center;
+  @variant dark { background-color: #a8a29e; }
+}

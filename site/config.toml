@@ -1,0 +1,14 @@
+base_url = "/"
+title = "Almanac"
+description = "A city simulator built in Rust"
+compile_sass = false
+build_search_index = false
+
+[markdown.highlighting]
+style = "class"
+light_theme = "gruvbox-light-soft"
+dark_theme = "gruvbox-dark-soft"
+error_on_missing_language = true
+
+[extra]
+repo_url = "https://github.com/joe307bad/almanac"
